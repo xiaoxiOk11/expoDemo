@@ -4,7 +4,7 @@ import { Link, router } from 'expo-router';
 import React, { useState } from 'react';
 import { Alert, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Button, Card, HelperText, Text, TextInput, useTheme } from 'react-native-paper';
-
+import Toast from 'react-native-toast-message';
 export default function LoginScreen() {
   const theme = useTheme();
   const [username, setUsername] = useState('');
@@ -15,44 +15,77 @@ export default function LoginScreen() {
     username: false,
     password: false,
   });
+//  // 组件挂载后调用
+//   componentDidMount() {
+//     console.log('组件已挂载');
+//   }
 
+//   // 组件更新后调用
+//   componentDidUpdate(prevProps, prevState) {
+//     console.log('组件已更新');
+//   }
+
+//   // 组件卸载前调用
+//   componentWillUnmount() {
+//     console.log('组件即将卸载');
+//   }
+  
   // login 事件
   const onLogin = async () => {
-    try {
-      setSubmitting(true);
-    
-      if (!username || !password) {
-        Alert.alert('提示', '请输入账号和密码');
-        setSubmitting(false);
-        return;
-      }
+     try {
+       setSubmitting(true);
 
-      const token = generateVirtualToken();
-      await setToken(token);
-      router.replace('/');
-    } catch {
-      Alert.alert('错误', '登录失败');
-    } finally {
-      setSubmitting(false);
-    }
+       if (!username || !password) {
+         Alert.alert("提示", "请输入账号和密码");
+         setSubmitting(false);
+         return;
+       }
+
+       const token = generateVirtualToken();
+       await setToken(token);
+       router.replace("/");
+     } catch {
+       Alert.alert("错误", "登录失败");
+     } finally {
+       setSubmitting(false);
+     }
   };
+   const showAlert = () => {
+     Alert.alert("提示", "这是一个警告框", [
+       { text: "取消", onPress: () => console.log("取消") },
+       { text: "确定", onPress: () => console.log("确定") },
+     ]);
+   };
 
   const usernameError = touched.username && username.trim().length < 3;
   const passwordError = touched.password && password.length < 6;
 
   return (
-    <View style={[styles.container, { backgroundColor: theme.colors.background }]}>
+    <View
+      style={[styles.container, { backgroundColor: theme.colors.background }]}
+    >
       <View style={styles.blobOne} />
       <View style={styles.blobTwo} />
-
+      <Toast />
       <Card style={styles.card} mode="elevated">
         <Card.Content>
-          <View style={{ alignItems: 'center', marginBottom: 8 }}>
-            <Image source={require('../../assets/images/icon.png')} style={styles.logo} contentFit="contain" />
+          <View style={{ alignItems: "center", marginBottom: 8 }}>
+            <Image
+              source={require("../../assets/images/icon.png")}
+              style={styles.logo}
+              contentFit="contain"
+            />
           </View>
-          <Text variant="headlineSmall" style={styles.title}>欢迎回来</Text>
-          <Text variant="bodyMedium" style={[styles.subtitle, { color: theme.colors.onSurfaceVariant }]}>登录解锁更多精彩</Text>
-
+          <Text variant="headlineSmall" style={styles.title}>
+            欢迎回来
+          </Text>
+          <Text
+            variant="bodyMedium"
+            style={[styles.subtitle, { color: theme.colors.onSurfaceVariant }]}
+          >
+            登录解锁更多精彩
+          </Text>
+         
           <TextInput
             mode="outlined"
             label="用户名2"
@@ -64,8 +97,11 @@ export default function LoginScreen() {
             onBlur={() => setTouched((t) => ({ ...t, username: true }))}
             left={<TextInput.Icon icon="account" />}
           />
-          <HelperText type={usernameError ? 'error' : 'info'} visible={touched.username}>
-            {usernameError ? '用户名至少 3 个字符' : ' '}
+          <HelperText
+            type={usernameError ? "error" : "info"}
+            visible={touched.username}
+          >
+            {usernameError ? "用户名至少 3 个字符" : " "}
           </HelperText>
 
           <TextInput
@@ -78,13 +114,21 @@ export default function LoginScreen() {
             secureTextEntry={!showPassword}
             onBlur={() => setTouched((t) => ({ ...t, password: true }))}
             left={<TextInput.Icon icon="lock" />}
-            right={<TextInput.Icon icon={showPassword ? 'eye-off' : 'eye'} onPress={() => setShowPassword((v) => !v)} />}
+            right={
+              <TextInput.Icon
+                icon={showPassword ? "eye-off" : "eye"}
+                onPress={() => setShowPassword((v) => !v)}
+              />
+            }
           />
-          <HelperText type={passwordError ? 'error' : 'info'} visible={touched.password}>
-            {passwordError ? '密码至少 6 位' : ' '}
+          <HelperText
+            type={passwordError ? "error" : "info"}
+            visible={touched.password}
+          >
+            {passwordError ? "密码至少 6 位" : " "}
           </HelperText>
 
-          <View style={{ alignItems: 'flex-end' }}>
+          <View style={{ alignItems: "flex-end" }}>
             <TouchableOpacity disabled={submitting}>
               <Text variant="labelLarge">忘记密码？</Text>
             </TouchableOpacity>
@@ -106,20 +150,60 @@ export default function LoginScreen() {
           <View style={{ height: 12 }} />
 
           <View style={styles.dividerRow}>
-            <View style={[styles.divider, { backgroundColor: theme.colors.outlineVariant }]} />
-            <Text style={{ marginHorizontal: 8, color: theme.colors.onSurfaceVariant }}>或</Text>
-            <View style={[styles.divider, { backgroundColor: theme.colors.outlineVariant }]} />
+            <View
+              style={[
+                styles.divider,
+                { backgroundColor: theme.colors.outlineVariant },
+              ]}
+            />
+            <Text
+              style={{
+                marginHorizontal: 8,
+                color: theme.colors.onSurfaceVariant,
+              }}
+            >
+              或
+            </Text>
+            <View
+              style={[
+                styles.divider,
+                { backgroundColor: theme.colors.outlineVariant },
+              ]}
+            />
           </View>
 
           <View style={styles.socialRow}>
-            <Button mode="elevated" icon="apple" style={styles.socialButton} contentStyle={{ height: 44 }}>Apple</Button>
-            <Button mode="elevated" icon="wechat" style={styles.socialButton} contentStyle={{ height: 44 }}>微信</Button>
-            <Button mode="elevated" icon="google" style={styles.socialButton} contentStyle={{ height: 44 }}>Google</Button>
+            <Button
+              mode="elevated"
+              icon="apple"
+              style={styles.socialButton}
+              contentStyle={{ height: 44 }}
+            >
+              Apple
+            </Button>
+            <Button
+              mode="elevated"
+              icon="wechat"
+              style={styles.socialButton}
+              contentStyle={{ height: 44 }}
+            >
+              微信
+            </Button>
+            <Button
+              mode="elevated"
+              icon="google"
+              style={styles.socialButton}
+              contentStyle={{ height: 44 }}
+            >
+              Google
+            </Button>
           </View>
 
           <View style={{ height: 12 }} />
           <Link href="/auth/register" asChild>
-            <Text style={{ color: theme.colors.primary }}>没有账号？去注册</Text>
+            <Text style={{ color: theme.colors.primary }}>
+              没有账号？去注册
+            </Text>
           </Link>
         </Card.Content>
       </Card>
